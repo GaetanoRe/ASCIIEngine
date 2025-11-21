@@ -1,0 +1,29 @@
+void renderFloor(){
+    int yFloor = 20;
+    for(auto& line: floorLines){
+        SDL_Surface * surf = TTF_RenderText_Solid(floorFont, line.c_str(), line.size(), textColor);
+        SDL_Rect dst = {16, yFloor, surf->w, surf->h};
+        SDL_BlitSurface(surf, nullptr, gScreenSurface, &dst);
+        yFloor += surf->h;
+
+        SDL_DestroySurface(surf);
+    }
+}
+
+void renderWalls(){
+    int yWall = 0;
+    
+    for(auto& line: wallLines) {
+        SDL_Surface * surf = TTF_RenderText_Solid(font, line.c_str(), line.size(), textColor);
+        SDL_Rect dst = {0, yWall, surf->w, surf->h};
+        SDL_BlitSurface(surf, nullptr, gScreenSurface, &dst);
+        yWall += surf->h;
+
+        SDL_DestroySurface(surf);
+    }
+}
+
+void renderMap(){
+    renderFloor();
+    renderWalls();
+}
